@@ -217,7 +217,6 @@ function randomWord()
     guesses.innerHTML=ranObj.word.length+4;
     maxGuesses=ranObj.word.length+4;corrects=[];incorrects=[];
     wrongletter.innerText=incorrects;
-    console.log(word);
     let html="";
     for(let i=0;i<word.length;i++)
     {
@@ -230,8 +229,8 @@ randomWord();
 
 function initGame(e)
 {
-    let key=e.target.value;
-    if(key.match(/^[A-Za-z]+$/) && !incorrects.includes(` ${key}`) && !corrects.includes(` ${key}`))
+    let key=e.target.value.toLowerCase();
+    if(key.match(/^[A-Za-z]+$/) && !incorrects.includes(` ${key}`) && !corrects.includes(key))
         {
             console.log(key);
             if(word.includes(key))
